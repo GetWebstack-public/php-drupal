@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-drupal
+  namespace: php-drupal
+  labels:
+    app: php-drupal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: php-drupal
+  template:
+    metadata:
+      labels:
+        app: php-drupal
+    spec:
+      containers:
+      - name: php-drupal
+        image: php-drupal
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+      restartPolicy: Always

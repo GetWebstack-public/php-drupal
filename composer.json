@@ -1,0 +1,8 @@
+{
+  "name": "example/php-drupal",
+  "require": {
+    "php": ">=8.1",
+    "drupal/core": "^10.0",
+    "drupal/core-composer-scaffold": "^10.0"
+  }
+}
